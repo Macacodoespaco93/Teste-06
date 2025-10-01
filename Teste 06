@@ -1,0 +1,6 @@
+@patch('requests.Session.get')
+def test_mercadolivre_scraper_extract_price(mock_get):
+    mock_get.return_value.text = '<span class="price">R$ 2.499</span>'
+    scraper = MercadoLivreScraper()
+    price = scraper.extract_price(mock_get.return_value)
+    assert price == Decimal('2499.00')
